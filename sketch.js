@@ -1,5 +1,19 @@
-function (){
+function gridPattern(x, y, size) {
+  let gridSize = floor(random(2, 7));
+  let step = size / gridSize;
 
+  for (let i = 0; i < gridSize; i++) {
+    for (let j = 0; j < gridSize; j++) {
+      let subX = x + i * step;
+      let subY = y + j * step;
+      if ((i + j) % 2 === 0) {
+        fill('#E8646A');
+      } else {
+        noFill();
+      }
+      rect(subX, subY, step, step);
+    }
+  }
 }
 
 let margin = 50;
@@ -31,6 +45,7 @@ function setup() {
 
 function draw() {
   background(220); // Light grey background
+  noLoop();
 
   // Margin setup: [left, right, top, bottom]
   let margins = [margin, margin, margin, margin];
@@ -76,6 +91,12 @@ function draw() {
         row,  // width of each cell
         column  // height of each cell
       );
+      
+      // TODO: Only draw a grid pattern in some cells, not all.
+      // Try: Use a random condition (like random() < 0.2 for 1-in-5 chance) 
+      // so that only ~20% of cells show the pattern. Place this check here 
+      // before calling gridPattern(cellX, cellY, gridDimension).
+      gridPattern (cellX,cellY,gridDimension)
     }
   }
 }

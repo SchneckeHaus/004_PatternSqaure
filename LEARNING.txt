@@ -16,4 +16,34 @@ fill(colours[index]);
   // It's a useful way to write less code when you have multiple items!
 
   -----------clean code-----------
-  Don't Repeat Yourself (DRY). If a value or calculation shows up more than once, give it a name and reuse the name. It creates one source of truth, documents what the value means, and lets you change the how without touching everything that uses the what.
+  Don't Repeat Yourself (DRY). 
+  If a value or calculation shows up more than once, 
+  give it a name and reuse the name. It creates one source of truth, documents what the value means, 
+  and lets you change the how without touching everything that uses the what.
+
+  --------- anatomy of a function ---------
+  function NAME(INPUT, INPUT, INPUT) {   // ← name + parameters (the inputs)
+  fill('#E8646A');                 // ← body (the work it does, this is just an example)
+  rect(x, y, size, size);
+  return size * 2;                 // ← return (optional — hands a value back)
+}
+
+-------------- anatomy of a grid as I keep forgetting --------------
+let n = 4;                  // sub-cells across (4×4 grid inside the cell)
+let step = size / n;        // size of each tiny square
+
+for (let i = 0; i < n; i++) {        // columns
+  for (let j = 0; j < n; j++) {      // rows
+    let subX = x + i * step;         // tiny square's x
+    let subY = y + j * step;         // tiny square's y
+
+    // checker alternation — THIS is the modulo/floor bit
+    if ((i + j) % 2 === 0) {
+      fill('#E8646A');
+    } else {
+      fill('#2B3A67');
+    }
+
+    rect(subX, subY, step, step);
+  }
+}
