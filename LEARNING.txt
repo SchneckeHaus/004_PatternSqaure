@@ -1,0 +1,19 @@
+-------noise formula for colours----------
+let colours = [c1, c2, c3, c4];           // your array, easy bit
+let n = noise(this.x * 0.01, this.y * 0.01);  // 0 → 1
+let index = floor(n * colours.length);    // 0→1 becomes 0,1,2,3
+fill(colours[index]);
+
+--------array deconstruction--------
+ // LEARNING NOTE
+  // Beginner note: Array destructuring lets you quickly assign values from an array to variables in a single line.
+  // The variables you list on the left match the order of items in the array on the right.
+  // Example:
+  // let colors = ["red", "green", "blue"];
+  // let [first, second, third] = colors;
+  // Now, first == "red", second == "green", third == "blue"
+  // This also works with objects (called object destructuring), but you match by property name instead of position.
+  // It's a useful way to write less code when you have multiple items!
+
+  -----------clean code-----------
+  Don't Repeat Yourself (DRY). If a value or calculation shows up more than once, give it a name and reuse the name. It creates one source of truth, documents what the value means, and lets you change the how without touching everything that uses the what.
